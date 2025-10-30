@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elecciones Universidad Distrital - 30 de Octubre</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a3a8f 0%, #2a5ca0 100%);
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .election-card {
+            width: 100%;
+            max-width: 900px;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #1a3a8f, #2a5ca0);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .candidate-info h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .candidate-info h2 {
+            font-size: 18px;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+        
+        .date-badge {
+            background: #ffcc00;
+            color: #1a3a8f;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .date-badge .day {
+            font-size: 24px;
+            line-height: 1;
+        }
+        
+        .date-badge .month {
+            font-size: 16px;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .campaign-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-right: 1px dashed #ccc;
+        }
+        
+        .election-info {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+        }
+        
+        .section-title {
+            color: #1a3a8f;
+            font-size: 22px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ffcc00;
+            font-weight: 700;
+        }
+        
+        .call-to-action {
+            background: #ffcc00;
+            color: #1a3a8f;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            margin: 20px 0;
+            font-size: 18px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .proposal {
+            margin: 15px 0;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .contact-info {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+        
+        .contact-info a {
+            color: #1a3a8f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+        
+        .voter-groups {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .voter-card {
+            flex: 1;
+            min-width: 140px;
+            background: #e9f2ff;
+            border-radius: 10px;
+            padding: 15px;
+            border-left: 4px solid #1a3a8f;
+        }
+        
+        .voter-title {
+            font-weight: bold;
+            color: #1a3a8f;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+        
+        .voter-list {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .vote-method {
+            background: #e9f2ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffcc00;
+        }
+        
+        .platform-link {
+            display: block;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #1a3a8f;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            text-decoration: none;
+            margin: 15px 0;
+            border: 2px solid #1a3a8f;
+            transition: all 0.3s ease;
+        }
+        
+        .platform-link:hover {
+            background: #1a3a8f;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .schedule {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #1a3a8f;
+        }
+        
+        .clock-icon {
+            width: 40px;
+            height: 40px;
+            background: #ffcc00;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .footer {
+            background: #1a3a8f;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+        }
+        
+        .number-badge {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a3a8f;
+            background: #e9f2ff;
+            padding: 10px;
+            border-radius: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                flex-direction: column;
+            }
+            
+            .campaign-section {
+                border-right: none;
+                border-bottom: 1px dashed #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="election-card">
+        <div class="header">
+            <div class="candidate-info">
+                <h1>Ernesto Gómez Vargas</h1>
+                <h2>Decanatura - Facultad de Ingeniería</h2>
+            </div>
+            <div class="date-badge">
+                <div class="day">30</div>
+                <div class="month">Octubre</div>
+            </div>
+        </div>
+        
+        <div class="content">
+            <div class="campaign-section">
+                <div class="call-to-action">¡Participa y decide!</div>
+                
+                <div class="number-badge">74</div>
+                
+                <div class="proposal">
+                    <p>La integración de todas y todos, para consolidar la facultad de ingeniería que la capital y el país necesitan.</p>
+                </div>
+                
+                <div class="proposal">
+                    <p>Las propuestas aquí presentadas se fundamentan en estrategias, planes, programas y acciones que estarán a cargo de la Facultad de Ingeniería apoyada por las respectivas dependencias para su realización. Así mismo, son el resultado de la construcción colectiva con docentes, estudiantes, trabajadores y egresados de nuestra Facultad, encaminadas a alcanzar la excelencia académica.</p>
+                </div>
+                
+                <div class="contact-info">
+                    <p><strong>Sitio web:</strong> <a href="https://ernesto-gomez.vercel.app">https://ernesto-gomez.vercel.app</a></p>
+                    <p><strong>Contacto:</strong> <a href="mailto:egomez@udiatrial.edu.co">egomez@udiatrial.edu.co</a></p>
+                </div>
+            </div>
+            
+            <div class="election-info">
+                <h3 class="section-title">Elecciones Universidad Distrital</h3>
+                <p style="margin-bottom: 20px; font-weight: 500;">30 de octubre vota en las elecciones de Rector(a) y Decanos(as) de la Universidad Distrital Francisco José de Caldas</p>
+                
+                <h4 style="color: #1a3a8f; margin: 20px 0 10px;">¿Quiénes podrán ejercer su derecho al voto?</h4>
+                
+                <div class="voter-groups">
+                    <div class="voter-card">
+                        <div class="voter-title">Para Rector(a)</div>
+                        <div class="voter-list">Docentes, Estudiantes, Egresados y Administrativos.</div>
+                    </div>
+                    
+                    <div class="voter-card">
+                        <div class="voter-title">Para Decano(a)</div>
+                        <div class="voter-list">Docentes, Estudiantes y Egresados de la facultad (pregrado y posgrado).</div>
+                    </div>
+                </div>
+                
+                <div class="vote-method">
+                    <h4 style="color: #1a3a8f; margin-bottom: 15px;">Voto electrónico no presencial</h4>
+                    <p>Ingresa a través de:</p>
+                    
+                    <a href="https://estudiantes.portaloas.udistrital.edu.co/appserv/" class="platform-link" target="_blank">
+                        Portal OAS - Universidad Distrital
+                    </a>
+                    
+                    <div class="schedule">
+                        <div class="clock-icon">⏰</div>
+                        <div>8:00 a.m. hasta las 5:00 p.m.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            ¡Tu participación construye la universidad que soñamos!
+        </div>
+    </div>
+</body>
+</html>
